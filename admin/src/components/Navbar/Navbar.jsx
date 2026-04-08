@@ -19,12 +19,16 @@ const Navbar = () => {
   return (
     <div className="navbar">
       <img className="logo" src={assets.logo} alt="" />
-      {token && admin ? (
-        <p className="login-conditon" onClick={logout}>Logout</p>
-      ) : (
-        <p className="login-conditon" onClick={()=>navigate("/")}>Login</p>
-      )}
-      <img className="profile" src={assets.profile_image} alt="" />
+      <div className="navbar-profile">
+        <i className="fa-solid fa-user profile" style={{ fontSize: '28px', color: '#49557e', cursor: 'pointer' }}></i>
+        <ul className="nav-profile-dropdown">
+          {token && admin ? (
+            <li onClick={logout}><p style={{ margin: 0 }}>Logout</p></li>
+          ) : (
+            <li onClick={() => navigate("/")}><p style={{ margin: 0 }}>Login</p></li>
+          )}
+        </ul>
+      </div>
     </div>
   );
 };

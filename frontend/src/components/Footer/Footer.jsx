@@ -15,9 +15,9 @@ const Footer = () => {
             numquam assumenda deserunt.
           </p>
           <div className="footer-social-icons">
-            <img src={assets.facebook_icon} alt="" />
-            <img src={assets.twitter_icon} alt="" />
-            <img src={assets.linkedin_icon} alt="" />
+            <i className="fa-brands fa-facebook"></i>
+            <i className="fa-brands fa-x-twitter"></i>
+            <i className="fa-brands fa-linkedin"></i>
           </div>
         </div>
         <div className="footer-content-center">

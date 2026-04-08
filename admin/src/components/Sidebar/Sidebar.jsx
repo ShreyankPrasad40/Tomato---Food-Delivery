@@ -8,15 +8,15 @@ const Sidebar = () => {
     <div className='sidebar'>
       <div className="sidebar-options">
         <NavLink to='add' className="sidebar-option">
-          <img src={assets.add_icon} alt="" />
+          <i className="fa-solid fa-circle-plus" style={{ fontSize: '24px', width: '24px', textAlign: 'center' }}></i>
           <p>Add Items</p>
         </NavLink>
         <NavLink to='list' className="sidebar-option">
-          <img src={assets.order_icon} alt="" />
+          <i className="fa-solid fa-list" style={{ fontSize: '24px', width: '24px', textAlign: 'center' }}></i>
           <p>List Items</p>
         </NavLink>
         <NavLink to='orders' className="sidebar-option">
-          <img src={assets.order_icon} alt="" />
+          <i className="fa-solid fa-bag-shopping" style={{ fontSize: '24px', width: '24px', textAlign: 'center' }}></i>
           <p>Orders</p>
         </NavLink>
       </div>

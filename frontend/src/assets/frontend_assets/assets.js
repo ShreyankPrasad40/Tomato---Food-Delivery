@@ -60,6 +60,16 @@ import bag_icon from './bag_icon.png'
 import logout_icon from './logout_icon.png'
 import parcel_icon from './parcel_icon.png'
 
+import custom_pizza from './custom_pizza.png'
+import custom_burger from './custom_burger.png'
+import custom_line from './custom_line.png'
+import custom_dumplings from './custom_dumplings.png'
+
+import custom_tomato from './custom_tomato.png'
+import custom_leaf from './custom_leaf.png'
+
+import header_video from './header_video.mp4'
+
 export const assets = {
     logo,
     basket_icon,
@@ -79,7 +89,14 @@ export const assets = {
     profile_icon,
     logout_icon,
     bag_icon,
-    parcel_icon
+    parcel_icon,
+    custom_pizza,
+    custom_burger,
+    custom_line,
+    custom_dumplings,
+    custom_tomato,
+    custom_leaf,
+    header_video
 }
 
 export const menu_list = [

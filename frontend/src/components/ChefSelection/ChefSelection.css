@@ -1,0 +1,147 @@
+.chef-selection {
+    padding: 100px 5%;
+    background-color: #1a1a1a;
+    color: white;
+    overflow: hidden;
+    border-radius: 30px;
+    margin-bottom: 50px;
+}
+
+.chef-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.chef-left {
+    flex: 1;
+}
+
+.chef-badge {
+    background-color: #ff4c24;
+    color: white;
+    display: inline-block;
+    padding: 6px 15px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.chef-left h2 {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.chef-left h2 span {
+    color: #ff4c24;
+}
+
+.chef-left p {
+    color: #b0b0b0;
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 35px;
+}
+
+.chef-points {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.point {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.point i {
+    color: #ff4c24;
+    font-size: 18px;
+}
+
+.point span {
+    font-size: 16px;
+    color: #ddd;
+}
+
+.chef-right {
+    flex: 1;
+    position: relative;
+}
+
+.chef-img-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    margin-left: auto;
+}
+
+.main-dish {
+    width: 100%;
+    border-radius: 30px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+    transform: rotate(3deg);
+}
+
+.floating-plate {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 5px solid #1a1a1a;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+    z-index: 2;
+}
+
+.floating-plate img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.p1 {
+    top: -40px;
+    right: -20px;
+    animation: float 4s ease-in-out infinite;
+}
+
+.p2 {
+    bottom: -30px;
+    left: -40px;
+    animation: float 4s ease-in-out infinite 2s;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+@media (max-width: 1050px) {
+    .chef-left h2 {
+        font-size: 38px;
+    }
+}
+
+@media (max-width: 900px) {
+    .chef-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .chef-points {
+        align-items: center;
+        margin-bottom: 50px;
+    }
+    
+    .chef-img-wrapper {
+        margin: 0 auto;
+    }
+}

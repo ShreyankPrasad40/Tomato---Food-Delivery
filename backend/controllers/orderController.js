@@ -1,25 +1,37 @@
-import orderModel from "../models/orderModel.js";
-import userModel from "../models/userModel.js";
+import { supabase } from "../config/db.js";
 import Stripe from "stripe";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
 // placing user order for frontend
 const placeOrder = async (req, res) => {
-  const frontend_url = "https://food-delivery-frontend-s2l9.onrender.com";
+  const frontend_url = "http://localhost:5173";
   try {
-    const newOrder = new orderModel({
-      userId: req.body.userId,
-      items: req.body.items,
-      amount: req.body.amount,
-      address: req.body.address,
-    });
-    await newOrder.save();
-    await userModel.findByIdAndUpdate(req.body.userId, { cartData: {} });
+    const { data: newOrder, error: orderError } = await supabase
+      .from("orders")
+      .insert([
+        {
+          userId: req.body.userId,
+          items: req.body.items,
+          amount: req.body.amount,
+          address: req.body.address,
+        },
+      ])
+      .select()
+      .single();
+
+    if (orderError) throw orderError;
+
+    const { error: clearCartError } = await supabase
+      .from("users")
+      .update({ cartData: {} })
+      .eq("id", req.body.userId);
+
+    if (clearCartError) throw clearCartError;
 
     const line_items = req.body.items.map((item) => ({
       price_data: {
-        currency: "usd",
+        currency: "inr",
         product_data: {
           name: item.name,
         },
@@ -30,7 +42,7 @@ const placeOrder = async (req, res) => {
 
     line_items.push({
       price_data: {
-        currency: "usd",
+        currency: "inr",
         product_data: {
           name: "Delivery Charges",
         },
@@ -42,8 +54,8 @@ const placeOrder = async (req, res) => {
     const session = await stripe.checkout.sessions.create({
       line_items: line_items,
       mode: "payment",
-      success_url: `${frontend_url}/verify?success=true&orderId=${newOrder._id}`,
-      cancel_url: `${frontend_url}/verify?success=false&orderId=${newOrder._id}`,
+      success_url: `${frontend_url}/verify?success=true&orderId=${newOrder.id}`,
+      cancel_url: `${frontend_url}/verify?success=false&orderId=${newOrder.id}`,
     });
 
     res.json({ success: true, session_url: session.url });
@@ -57,10 +69,20 @@ const verifyOrder = async (req, res) => {
   const { orderId, success } = req.body;
   try {
     if (success == "true") {
-      await orderModel.findByIdAndUpdate(orderId, { payment: true });
+      const { error } = await supabase
+        .from("orders")
+        .update({ payment: true })
+        .eq("id", orderId);
+
+      if (error) throw error;
       res.json({ success: true, message: "Paid" });
     } else {
-      await orderModel.findByIdAndDelete(orderId);
+      const { error } = await supabase
+        .from("orders")
+        .delete()
+        .eq("id", orderId);
+
+      if (error) throw error;
       res.json({ success: false, message: "Not Paid" });
     }
   } catch (error) {
@@ -72,7 +94,12 @@ const verifyOrder = async (req, res) => {
 // user orders for frontend
 const userOrders = async (req, res) => {
   try {
-    const orders = await orderModel.find({ userId: req.body.userId });
+    const { data: orders, error } = await supabase
+      .from("orders")
+      .select("*")
+      .eq("userId", req.body.userId);
+
+    if (error) throw error;
     res.json({ success: true, data: orders });
   } catch (error) {
     console.log(error);
@@ -83,10 +110,18 @@ const userOrders = async (req, res) => {
 // Listing orders for admin pannel
 const listOrders = async (req, res) => {
   try {
-    let userData = await userModel.findById(req.body.userId);
+    const { data: userData } = await supabase
+      .from("users")
+      .select("role")
+      .eq("id", req.body.userId)
+      .single();
+
     if (userData && userData.role === "admin") {
-      const orders = await orderModel.find({});
-      res.json({ success: true, data: orders });
+      const { data: orders, error } = await supabase.from("orders").select("*");
+      if (error) throw error;
+
+      const mappedOrders = orders.map(order => ({ ...order, _id: order.id }));
+      res.json({ success: true, data: mappedOrders });
     } else {
       res.json({ success: false, message: "You are not admin" });
     }
@@ -99,13 +134,21 @@ const listOrders = async (req, res) => {
 // api for updating status
 const updateStatus = async (req, res) => {
   try {
-    let userData = await userModel.findById(req.body.userId);
+    const { data: userData } = await supabase
+      .from("users")
+      .select("role")
+      .eq("id", req.body.userId)
+      .single();
+
     if (userData && userData.role === "admin") {
-      await orderModel.findByIdAndUpdate(req.body.orderId, {
-        status: req.body.status,
-      });
+      const { error } = await supabase
+        .from("orders")
+        .update({ status: req.body.status })
+        .eq("id", req.body.orderId);
+
+      if (error) throw error;
       res.json({ success: true, message: "Status Updated Successfully" });
-    }else{
+    } else {
       res.json({ success: false, message: "You are not an admin" });
     }
   } catch (error) {

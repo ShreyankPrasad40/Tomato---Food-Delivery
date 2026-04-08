@@ -4,6 +4,7 @@
 .food-display h2{
     font-size: max(2vw,24px);
     font-weight: 600;
+    color: black;
 }
 .food-display-list{
     display: grid;
@@ -11,4 +12,25 @@
     margin-top: 30px;
     gap: 30px;
     row-gap: 50px;
+}
+
+.food-display-loader {
+    height: 40vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.inner-loader {
+    width: 50px;
+    height: 50px;
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid #ff4622;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
 }

@@ -1,17 +1,20 @@
-import React, { useState } from 'react'
+import React from 'react'
 import './Home.css'
 import Header from '../../components/Header/Header'
-import ExploreMenu from '../../components/ExploreMenu/ExploreMenu'
-import FoodDisplay from '../../components/FoodDisplay/FoodDisplay'
 import AppDownload from '../../components/AppDownload/AppDownload'
+import BetterFood from '../../components/BetterFood/BetterFood'
+import TrendingGallery from '../../components/TrendingGallery/TrendingGallery'
+import OurPromise from '../../components/OurPromise/OurPromise'
+import ChefSelection from '../../components/ChefSelection/ChefSelection'
 
 const Home = () => {
-  const [category,setCategory]=useState("All");
   return (
     <div>
       <Header/>
-      <ExploreMenu category={category} setCategory={setCategory} />
-      <FoodDisplay category={category}/>
+      <TrendingGallery/>
+      <ChefSelection/>
+      <OurPromise/>
+      <BetterFood/>
       <AppDownload/>
     </div>
   )

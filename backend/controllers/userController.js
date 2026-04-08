@@ -1,24 +1,28 @@
-import userModel from "../models/userModel.js";
+import { supabase } from "../config/db.js";
 import jwt from "jsonwebtoken";
 import bcrypt from "bcrypt";
 import validator from "validator";
 
 // login user
-
 const loginUser = async (req, res) => {
   const { email, password } = req.body;
   try {
-    const user = await userModel.findOne({ email });
-    if (!user) {
+    const { data: user, error } = await supabase
+      .from("users")
+      .select("*")
+      .eq("email", email)
+      .single();
+
+    if (error || !user) {
       return res.json({ success: false, message: "User Doesn't exist" });
     }
-    const isMatch =await bcrypt.compare(password, user.password);
+    const isMatch = await bcrypt.compare(password, user.password);
     if (!isMatch) {
       return res.json({ success: false, message: "Invalid Credentials" });
     }
-    const role=user.role;
-    const token = createToken(user._id);
-    res.json({ success: true, token,role });
+    const role = user.role;
+    const token = createToken(user.id);
+    res.json({ success: true, token, role });
   } catch (error) {
     console.log(error);
     res.json({ success: false, message: "Error" });
@@ -26,18 +30,21 @@ const loginUser = async (req, res) => {
 };
 
 // Create token
-
 const createToken = (id) => {
   return jwt.sign({ id }, process.env.JWT_SECRET);
 };
 
 // register user
-
 const registerUser = async (req, res) => {
   const { name, email, password } = req.body;
   try {
     // checking user is already exist
-    const exists = await userModel.findOne({ email });
+    const { data: exists } = await supabase
+      .from("users")
+      .select("id")
+      .eq("email", email)
+      .single();
+
     if (exists) {
       return res.json({ success: false, message: "User already exists" });
     }
@@ -54,20 +61,26 @@ const registerUser = async (req, res) => {
     }
 
     // hashing user password
-
     const salt = await bcrypt.genSalt(Number(process.env.SALT));
     const hashedPassword = await bcrypt.hash(password, salt);
 
-    const newUser = new userModel({
-      name: name,
-      email: email,
-      password: hashedPassword,
-    });
+    const { data: user, error } = await supabase
+      .from("users")
+      .insert([
+        {
+          name: name,
+          email: email,
+          password: hashedPassword,
+        },
+      ])
+      .select()
+      .single();
 
-    const user = await newUser.save();
-    const role=user.role;
-    const token = createToken(user._id);
-    res.json({ success: true, token, role});
+    if (error) throw error;
+
+    const role = user.role;
+    const token = createToken(user.id);
+    res.json({ success: true, token, role });
   } catch (error) {
     console.log(error);
     res.json({ success: false, message: "Error" });

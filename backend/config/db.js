@@ -1,9 +1,10 @@
-import mongoose from "mongoose";
+import { createClient } from "@supabase/supabase-js";
+import "dotenv/config";
+
+const supabaseUrl = process.env.SUPABASE_URL;
+const supabaseKey = process.env.SUPABASE_ANON_KEY;
+export const supabase = createClient(supabaseUrl, supabaseKey);
 
 export const connectDB = async () => {
-  await mongoose
-    .connect(
-      process.env.MONGO_URL
-    )
-    .then(() =>console.log("DB Connected"));
+  console.log("Supabase Client Initilized");
 };

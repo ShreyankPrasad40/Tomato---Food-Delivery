@@ -6,21 +6,29 @@
     box-sizing: border-box;
     font-family: Outfit;
 }
-body{
-    min-height: 100vh;
+body {
+    height: 100vh;
     background-color: #fcfcfc;
+    overflow: hidden;
 }
-a{
+a {
     text-decoration: none;
     color: inherit;
 }
-hr{
+hr {
     border: none;
     height: 1px;
     background-color: #a9a9a9;
 }
-.app-content{
+.app-content {
     display: flex;
+    height: calc(100vh - 70px);
+}
+.admin-main-content {
+    flex: 1;
+    overflow-y: auto;
+    height: 100%;
+    padding-bottom: 40px;
 }
 .flex-col{
     display: flex;
@@ -29,4 +37,27 @@ hr{
 }
 .cursor{
     cursor: pointer;
+}
+
+/* Page Loader Styles */
+.page-loader-container {
+    width: 100%;
+    height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.admin-loader {
+    width: 50px;
+    height: 50px;
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid #ff4622;
+    border-radius: 50%;
+    animation: admin-spin 1s linear infinite;
+}
+
+@keyframes admin-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
 }

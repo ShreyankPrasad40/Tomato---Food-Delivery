@@ -6,17 +6,18 @@ import { toast } from "react-toastify";
 import { useContext } from "react";
 import { StoreContext } from "../../context/StoreContext";
 import { useEffect } from "react";
-import {useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
-const Add = ({url}) => {
-  const navigate=useNavigate();
-  const {token,admin} = useContext(StoreContext);
+const Add = ({ url }) => {
+  const navigate = useNavigate();
+  const { token, admin } = useContext(StoreContext);
   const [image, setImage] = useState(false);
   const [data, setData] = useState({
     name: "",
     description: "",
     price: "",
     category: "Salad",
+    isMostSelling: false,
   });
 
   const onChangeHandler = (event) => {
@@ -32,15 +33,17 @@ const Add = ({url}) => {
     formData.append("description", data.description);
     formData.append("price", Number(data.price));
     formData.append("category", data.category);
+    formData.append("isMostSelling", data.isMostSelling);
     formData.append("image", image);
 
-    const response = await axios.post(`${url}/api/food/add`, formData,{headers:{token}});
+    const response = await axios.post(`${url}/api/food/add`, formData, { headers: { token } });
     if (response.data.success) {
       setData({
         name: "",
         description: "",
         price: "",
         category: "Salad",
+        isMostSelling: false,
       });
       setImage(false);
       toast.success(response.data.message);
@@ -48,22 +51,25 @@ const Add = ({url}) => {
       toast.error(response.data.message);
     }
   };
-  useEffect(()=>{
-    if(!admin && !token){
+  useEffect(() => {
+    if (!admin && !token) {
       toast.error("Please Login First");
-       navigate("/");
+      navigate("/");
     }
-  },[])
+  }, [])
   return (
     <div className="add">
       <form onSubmit={onSubmitHandler} className="flex-col">
         <div className="add-img-upload flex-col">
           <p>Upload image</p>
           <label htmlFor="image">
-            <img
-              src={image ? URL.createObjectURL(image) : assets.upload_area}
-              alt=""
-            />
+            {image ? (
+              <img src={URL.createObjectURL(image)} alt="" />
+            ) : (
+              <div style={{ width: '90px', height: '90px', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '2px dashed rgb(255 76 36)', cursor: 'pointer', borderRadius: '5px' }}>
+                <i className="fa-solid fa-upload" style={{ fontSize: '29px', color: '#a9a9a9' }}></i>
+              </div>
+            )}
           </label>
           <input
             onChange={(e) => setImage(e.target.files[0])}
@@ -121,10 +127,21 @@ const Add = ({url}) => {
               value={data.price}
               type="Number"
               name="price"
-              placeholder="$20"
+              placeholder="₹20"
               required
             />
           </div>
+        </div>
+        <div className="add-most-selling flex-row" style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: '10px' }}>
+          <input 
+            type="checkbox" 
+            id="isMostSelling" 
+            name="isMostSelling" 
+            checked={data.isMostSelling}
+            onChange={(e) => setData(prev => ({ ...prev, isMostSelling: e.target.checked }))}
+            style={{ width: '20px', height: '20px', cursor: 'pointer' }}
+          />
+          <label htmlFor="isMostSelling" style={{ cursor: 'pointer', color: '#49557e', fontSize: '16px', fontWeight: '500' }}>Mark as Most Selling (Show in Home Gallery)</label>
         </div>
         <button type="submit" className="add-btn">
           ADD

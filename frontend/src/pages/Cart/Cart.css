@@ -20,8 +20,14 @@
     background-color: #e2e2e2;
     border: none;
 }
-.cart-items-item .cross{
+.cart-items-item .cross {
     cursor: pointer;
+    color: #49557e;
+    transition: 0.3s;
+    font-size: 16px;
+}
+.cart-items-item .cross:hover {
+    color: #ff4c24;
 }
 .cart-bottom{
     margin-top: 80px;

@@ -8,6 +8,8 @@
 }
 .food-item-image{
     width: 100%;
+    height: 220px;
+    object-fit: cover;
     border-radius: 15px 15px 0px 0px;
 }
 .food-item-info{
@@ -27,8 +29,22 @@
     width: 70px;
 }
 .food-item-desc{
-    color: #676767;
+    color: black;
     font-size: 12px;
+}
+.food-item-desc.clamped {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.read-more-btn {
+    color: tomato;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-block;
 }
 .food-item-price{
     color: tomato;

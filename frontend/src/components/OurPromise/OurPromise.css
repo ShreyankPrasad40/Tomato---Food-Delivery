@@ -1,0 +1,81 @@
+.our-promise {
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
+    padding: 80px 10%;
+    background-color: #fff9f8;
+    text-align: center;
+}
+
+.promise-header {
+    margin-bottom: 50px;
+}
+
+.promise-header h2 {
+    font-size: 36px;
+    color: black;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.promise-header p {
+    color: #555;
+    font-size: 18px;
+}
+
+.promise-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.promise-card {
+    background-color: white;
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.icon-wrapper {
+    width: 70px;
+    height: 70px;
+    background-color: #ff4c2415;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 25px;
+}
+
+.icon-wrapper i {
+    font-size: 30px;
+    color: #ff4c24;
+}
+
+.promise-card h3 {
+    font-size: 22px;
+    color: black;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.promise-card p {
+    color: #666;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+@media (max-width: 750px) {
+    .our-promise {
+        padding: 50px 5%;
+    }
+    
+    .promise-header h2 {
+        font-size: 28px;
+    }
+}

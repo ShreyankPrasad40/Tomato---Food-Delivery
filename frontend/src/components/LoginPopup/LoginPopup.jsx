@@ -8,6 +8,7 @@ import { toast } from "react-toastify";
 const LoginPopup = ({ setShowLogin }) => {
   const {url, setToken } = useContext(StoreContext);
   const [currentState, setCurrentState] = useState("Login");
+  const [loading, setLoading] = useState(false);
   const [data, setData] = useState({
     name: "",
     email: "",
@@ -22,20 +23,27 @@ const LoginPopup = ({ setShowLogin }) => {
 
   const onLogin = async (event) => {
     event.preventDefault();
+    setLoading(true);
     let newUrl = url;
     if (currentState === "Login") {
       newUrl += "/api/user/login";
     } else {
       newUrl += "/api/user/register";
     }
-    const response = await axios.post(newUrl, data);
-    if (response.data.success) {
-      setToken(response.data.token);
-      localStorage.setItem("token", response.data.token);
-      toast.success("Login Successfully")
-      setShowLogin(false);
-    }else{
-      toast.error(response.data.message);
+    try {
+      const response = await axios.post(newUrl, data);
+      if (response.data.success) {
+        setToken(response.data.token);
+        localStorage.setItem("token", response.data.token);
+        toast.success("Login Successfully")
+        setShowLogin(false);
+      } else {
+        toast.error(response.data.message);
+      }
+    } catch (error) {
+      toast.error("An error occurred. Please try again.");
+    } finally {
+      setLoading(false);
     }
   };
   return (
@@ -43,11 +51,11 @@ const LoginPopup = ({ setShowLogin }) => {
       <form onSubmit={onLogin} className="login-popup-container">
         <div className="login-popup-title">
           <h2>{currentState}</h2>
-          <img
-            onClick={() => setShowLogin(false)}
-            src={assets.cross_icon}
-            alt=""
-          />
+          <i 
+            onClick={() => setShowLogin(false)} 
+            className="fa-solid fa-xmark" 
+            style={{ cursor: 'pointer', fontSize: '20px', color: 'black' }}
+          ></i>
         </div>
         <div className="login-popup-inputs">
           {currentState === "Login" ? (
@@ -79,8 +87,8 @@ const LoginPopup = ({ setShowLogin }) => {
             required
           />
         </div>
-        <button type="submit">
-          {currentState === "Sign Up" ? "Create Account" : "Login"}
+        <button type="submit" disabled={loading}>
+          {loading ? <div className="loader"></div> : (currentState === "Sign Up" ? "Create Account" : "Login")}
         </button>
         <div className="login-popup-condition">
           <input type="checkbox" required />

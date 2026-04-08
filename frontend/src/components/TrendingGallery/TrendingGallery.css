@@ -1,0 +1,84 @@
+.trending-gallery {
+    margin-top: 60px;
+    margin-bottom: 80px;
+    padding: 60px 5%;
+    background: linear-gradient(180deg, #ffffff 0%, #fffbf8 100%);
+    border-radius: 30px;
+}
+
+.trending-header {
+    text-align: center;
+    margin-bottom: 50px;
+    position: relative;
+}
+
+.trending-header h2 {
+    font-size: clamp(32px, 5vw, 42px);
+    font-weight: 800;
+    color: #262626;
+    margin-bottom: 15px;
+    text-transform: capitalize;
+}
+
+.trending-header h2::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: tomato;
+    margin: 15px auto 0;
+    border-radius: 10px;
+}
+
+.trending-header p {
+    font-size: 18px;
+    color: #676767;
+    max-width: 650px;
+    margin: 0 auto;
+    font-weight: 400;
+}
+
+.trending-list {
+    display: flex;
+    gap: 30px;
+    padding: 20px 0;
+    width: max-content;
+    animation: scroll 40s linear infinite;
+}
+
+
+@keyframes scroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.trending-list > * {
+    flex: 0 0 300px;
+}
+
+.trending-gallery {
+    margin-top: 60px;
+    margin-bottom: 80px;
+    padding: 60px 0; /* Changed padding to 0 for full width scroll */
+    background: linear-gradient(180deg, #ffffff 0%, #fffbf8 100%);
+    border-radius: 30px;
+    overflow: hidden; /* Important for the loop to work */
+}
+
+@media (max-width: 750px) {
+    .trending-list > * {
+        flex: 0 0 250px;
+    }
+    
+    .trending-gallery {
+        padding: 40px 0;
+    }
+
+    .trending-list {
+        animation: scroll 30s linear infinite;
+    }
+}

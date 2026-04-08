@@ -1,16 +1,30 @@
-import userModel from "../models/userModel.js";
+import { supabase } from "../config/db.js";
 
 // add items to user cart
 const addToCart = async (req, res) => {
   try {
-    let userData = await userModel.findById(req.body.userId);
-    let cartData = await userData.cartData;
+    const { data: userData, error: fetchError } = await supabase
+      .from("users")
+      .select("cartData")
+      .eq("id", req.body.userId)
+      .single();
+
+    if (fetchError) throw fetchError;
+
+    let cartData = userData.cartData || {};
     if (!cartData[req.body.itemId]) {
       cartData[req.body.itemId] = 1;
     } else {
       cartData[req.body.itemId] += 1;
     }
-    await userModel.findByIdAndUpdate(req.body.userId, { cartData });
+
+    const { error: updateError } = await supabase
+      .from("users")
+      .update({ cartData })
+      .eq("id", req.body.userId);
+
+    if (updateError) throw updateError;
+
     res.json({ success: true, message: "Added to Cart" });
   } catch (error) {
     console.log(error);
@@ -21,14 +35,28 @@ const addToCart = async (req, res) => {
 // remove from cart
 const removeFromCart = async (req, res) => {
   try {
-    let userData = await userModel.findById(req.body.userId);
-    let cartData = await userData.cartData;
+    const { data: userData, error: fetchError } = await supabase
+      .from("users")
+      .select("cartData")
+      .eq("id", req.body.userId)
+      .single();
+
+    if (fetchError) throw fetchError;
+
+    let cartData = userData.cartData || {};
     if (cartData[req.body.itemId] > 1) {
       cartData[req.body.itemId] -= 1;
     } else {
       delete cartData[req.body.itemId];
     }
-    await userModel.findByIdAndUpdate(req.body.userId, { cartData });
+
+    const { error: updateError } = await supabase
+      .from("users")
+      .update({ cartData })
+      .eq("id", req.body.userId);
+
+    if (updateError) throw updateError;
+
     res.json({ success: true, message: "Removed from Cart" });
   } catch (error) {
     console.log(error);
@@ -39,8 +67,15 @@ const removeFromCart = async (req, res) => {
 // fetch user cart data
 const getCart = async (req, res) => {
   try {
-    let userData = await userModel.findById(req.body.userId);
-    let cartData = await userData.cartData;
+    const { data: userData, error: fetchError } = await supabase
+      .from("users")
+      .select("cartData")
+      .eq("id", req.body.userId)
+      .single();
+
+    if (fetchError) throw fetchError;
+
+    let cartData = userData.cartData || {};
     res.json({ success: true, cartData: cartData });
   } catch (error) {
     console.log(error);

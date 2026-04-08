@@ -1,0 +1,197 @@
+.menu-page {
+    min-height: 100vh;
+    padding: 0 5%;
+    margin-top: 10px;
+}
+
+.menu-container {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+    padding-bottom: 40px;
+}
+
+.menu-sidebar {
+    flex: 1;
+    max-width: 250px;
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.05);
+    height: 80vh;
+    overflow-y: auto;
+    position: sticky;
+    top: 100px;
+}
+
+/* Custom Scrollbar for Sidebar */
+.menu-sidebar::-webkit-scrollbar {
+    width: 5px;
+}
+
+.menu-sidebar::-webkit-scrollbar-thumb {
+    background: #e0e0e0;
+    border-radius: 10px;
+}
+
+.menu-sidebar h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: black;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e2e2e2;
+}
+
+.menu-sidebar-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.menu-sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.menu-sidebar-item:hover {
+    background-color: #ededed;
+}
+
+.menu-sidebar-item.active {
+    background-color: tomato;
+    color: white;
+    box-shadow: 0 4px 12px rgba(255, 99, 71, 0.3);
+}
+
+.menu-sidebar-item.active p {
+    color: white;
+}
+
+.menu-sidebar-item img {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.menu-sidebar-item p {
+    font-size: 16px;
+    color: black;
+    font-weight: 500;
+}
+
+.menu-search-bar {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 25px;
+    background-color: white;
+    border-radius: 50px;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.05);
+    border: 1px solid #ececec;
+    margin-bottom: 20px;
+    position: sticky;
+    top: 5px;
+    z-index: 10;
+    margin-top: 5px;
+}
+
+.menu-search-bar i {
+    color: black;
+    font-size: 18px;
+}
+
+.menu-search-bar input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    color: black;
+    background: transparent;
+}
+
+.menu-search-bar .clear-search {
+    cursor: pointer;
+    font-size: 16px;
+    color: #a9a9a9;
+    transition: 0.3s;
+}
+
+.menu-search-bar .clear-search:hover {
+    color: tomato;
+}
+
+.menu-content {
+    flex: 4;
+    height: 80vh;
+    overflow-y: auto;
+    padding-right: 15px;
+    padding-bottom: 30px;
+}
+
+/* Custom Scrollbar for Dishes Content */
+.menu-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.menu-content::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 10px;
+}
+
+.menu-content::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+@media (max-width: 900px) {
+    .menu-page {
+        height: auto;
+        overflow: visible;
+        padding: 10px 5%;
+    }
+
+    .menu-container {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .menu-sidebar {
+        max-width: 100%;
+        height: auto;
+        position: relative;
+        top: 0;
+        margin-bottom: 15px;
+        padding: 15px;
+    }
+
+    .menu-sidebar-list {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 10px;
+        gap: 15px;
+    }
+
+    .menu-sidebar-list::-webkit-scrollbar {
+        height: 4px;
+    }
+
+    .menu-sidebar-item {
+        flex-shrink: 0;
+        min-width: 110px;
+        flex-direction: column;
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .menu-content {
+        height: auto;
+        overflow: visible;
+        padding-right: 0;
+    }
+}
