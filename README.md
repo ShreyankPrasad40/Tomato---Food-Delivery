@@ -46,12 +46,12 @@ This repository hosts the source code for TOMATO, a dynamic food ordering websit
 Clone the project
 
 ```bash
-    git clone https://github.com/Mshandev/Food-Delivery
+    git clone https://github.com/ShreyankPrasad40/Tomato---Food-Delivery.git
 ```
 Go to the project directory
 
 ```bash
-    cd Food-Delivery
+    cd Tomato---Food-Delivery
 ```
 Install dependencies (frontend)
 
